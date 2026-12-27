@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Taskbar: a glass taskbar for Windows 11</title>
+<meta name="description" content="A free app that turns the Windows 11 taskbar, Start menu and Widgets into liquid glass.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='9' width='28' height='14' rx='7' fill='%2338d6e8'/%3E%3Crect x='5' y='11' width='22' height='3' rx='1.5' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
+<style>
+:root { --tint: 255 255 255; --amount: .10; --ink: #f4f8fb; --soft: #c3d3df; --night: #0b1a26; --accent: #7fe3ee; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; background: var(--night); }
+body { font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.scene { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; isolation: isolate; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(6 34 54 / .72), rgb(6 34 54 / .5) 34%, rgb(6 34 54 / 0) 66%); }
+@media (max-width: 760px) { .scene::after { background: rgb(6 34 54 / .46); } }
+.far { animation: drift 38s ease-in-out infinite alternate; } .near { animation: drift 24s ease-in-out infinite alternate-reverse; }
+.glint { animation: glint 9s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
+@keyframes glint { from { transform: translateX(-70px); opacity: .35; } to { transform: translateX(70px); opacity: .8; } }
+
+.hero { flex: 1; width: min(1080px, 100% - 48px); margin: 0 auto; padding: 14vh 0 60px; }
+h1 { font-size: clamp(42px, 7.4vw, 92px); font-weight: 650; max-width: 11ch; text-shadow: 0 2px 30px rgb(8 30 48 / .35); }
+.lead { margin-top: 22px; max-width: 46ch; font-size: clamp(18px, 1.7vw, 21px); text-shadow: 0 1px 14px rgb(8 30 48 / .55); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 34px; }
+.button { display: inline-block; padding: 15px 28px; border-radius: 999px; background: #fff; color: #0b2233; font-weight: 650; text-decoration: none; box-shadow: 0 10px 30px rgb(6 26 42 / .35); transition: transform .2s; }
+.button:hover { transform: translateY(-2px); }
+.small { font-size: 15px; text-shadow: 0 1px 10px rgb(8 30 48 / .7); }
+
+.try { width: min(1080px, 100% - 48px); margin: 0 auto 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.dots { display: flex; gap: 10px; }
+.dots button, .dots label { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .55); padding: 0; cursor: pointer; background: var(--c); position: relative; overflow: hidden; }
+.dots [aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / .35); }
+.dots label { display: grid; place-items: center; background: conic-gradient(#ff5a5a, #ffd23d, #6fe06a, #3dd6e8, #4c7bff, #c55cff, #ff5a5a); }
+.dots label:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+.dots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dots label::after { content: "+"; font: 700 19px/1 "Segoe UI", sans-serif; color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
+
+.bar { width: min(1080px, 100% - 24px); margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.glass { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 60px; padding: 8px 16px; border-radius: 30px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .20), rgb(255 255 255 / .04) 45%, rgb(255 255 255 / .10)), rgb(var(--tint) / var(--amount));
+  -webkit-backdrop-filter: blur(5px) saturate(1.5) brightness(.86); backdrop-filter: blur(5px) saturate(1.5) brightness(.86);
+  box-shadow: 0 10px 30px rgb(4 20 34 / .32), inset 0 1.5px 1px rgb(255 255 255 / .65), inset 0 -1.5px 1px rgb(255 255 255 / .28), inset 0 0 14px rgb(255 255 255 / .12); }
+.glass .app { width: 44px; height: 44px; padding: 5px; flex: none; transform-origin: 50% 88%; transition: transform .16s ease-out; }
+.glass .app svg { display: block; width: 34px; height: 34px; filter: drop-shadow(0 2px 3px rgb(0 20 40 / .35)); }
+.clock { align-items: center; font-size: 14px; line-height: 1.25; text-align: right; padding: 8px 22px; font-variant-numeric: tabular-nums; }
+
+main { width: min(1080px, 100% - 48px); margin: 0 auto; padding: 96px 0 40px; }
+h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 650; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 64px; margin: 44px 0 110px; }
+.features h3 { font-size: 22px; font-weight: 620; margin-bottom: 8px; }
+.features p, .steps p, .plain p { color: var(--soft); max-width: 52ch; }
+.steps { list-style: none; padding: 0; counter-reset: s; margin: 38px 0 110px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 64px 1fr; padding: 26px 0; border-top: 1px solid rgb(255 255 255 / .14); }
+.steps li::before { content: counter(s); font: 600 34px/1.1 "Segoe UI Variable Display", "Segoe UI", sans-serif; color: var(--accent); }
+.steps h3 { font-size: 20px; margin-bottom: 6px; }
+.plain { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px 64px; }
+.plain dl { display: grid; gap: 26px; } .plain dt { font-weight: 640; } .plain dd { margin: 4px 0 0; color: var(--soft); max-width: 58ch; }
+footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 50px; border-top: 1px solid rgb(255 255 255 / .14); color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .hero { padding-top: 9vh; padding-bottom: 36px; } main { padding-top: 70px; }
+  .features, .plain { grid-template-columns: 1fr; } .features { gap: 32px; margin-bottom: 80px; } .steps { margin-bottom: 80px; } .steps li { grid-template-columns: 46px 1fr; }
+  .bar .clock { display: none; } .bar { justify-content: center; } .glass { gap: 2px; padding: 8px 12px; } .glass .app:nth-child(n+7) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, .far, .near, .glint { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="scene">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6f93"/><stop offset=".45" stop-color="#6fb3bd"/><stop offset=".72" stop-color="#f2c9a0"/></linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b48d"/><stop offset=".3" stop-color="#5a9ca8"/><stop offset="1" stop-color="#0f3f57"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fff3d6"/><stop offset=".25" stop-color="#ffe2b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="640" fill="url(#sky)"/><circle cx="1120" cy="520" r="260" fill="url(#sun)"/>
+    <g class="far"><path d="M-80 640 L90 470 L210 545 L380 380 L540 530 L700 440 L860 560 L1040 480 L1210 575 L1390 430 L1560 540 L1700 470 V640Z" fill="#5d93a3"/><path d="M-80 640 L160 545 L330 600 L560 520 L760 606 L980 560 L1190 612 L1420 540 L1700 600 V640Z" fill="#3a7387"/></g>
+    <rect y="636" width="1600" height="264" fill="url(#lake)"/>
+    <g class="glint" stroke="#ffe9c4" stroke-width="5" stroke-linecap="round"><path d="M1040 662H1210M1080 688H1170M1020 716H1230M1095 748H1150M1050 782H1200M1090 818H1165M1020 852H1240"/></g>
+    <g class="near" fill="#0d3040"><path d="M-80 700 V560 l26 -62 26 62 18 -44 24 44 30 -84 32 84 22 -56 26 56 22 -34 26 60 20 -26 40 74 60 22 80 30Z"/><path d="M1700 720 V540 l-26 -58 -28 58 -24 -76 -30 76 -20 -40 -26 60 -26 -36 -30 74 -60 26 -90 40Z"/></g>
+  </svg>
+
+  <div class="hero">
+    <h1>Your taskbar, in liquid glass.</h1>
+    <p class="lead">A free app that turns the Windows 11 taskbar, Start menu and Widgets into clear glass that bends and moves with whatever is behind it.</p>
+    <div class="get">
+      <a class="button" href="LiquidTaskbar.exe" download>Download for Windows 11</a>
+      <span class="small" id="version">Free, and it updates itself</span>
+    </div>
+  </div>
+
+  <div class="try">
+    <span class="small" id="try-label">Try a color</span>
+    <div class="dots" role="group" aria-labelledby="try-label">
+      <button type="button" aria-label="Clear" aria-pressed="true" data-c="" style="--c:rgb(255 255 255 / .25)"></button>
+      <button type="button" aria-label="Aqua" aria-pressed="false" data-c="#38d6e8" style="--c:#38d6e8"></button>
+      <button type="button" aria-label="Violet" aria-pressed="false" data-c="#9a6bff" style="--c:#9a6bff"></button>
+      <button type="button" aria-label="Rose" aria-pressed="false" data-c="#ff5c93" style="--c:#ff5c93"></button>
+      <button type="button" aria-label="Amber" aria-pressed="false" data-c="#ffb13d" style="--c:#ffb13d"></button>
+      <label><input type="color" value="#3d7bff" aria-label="Mix your own color"></label>
+    </div>
+  </div>
+
+  <div class="bar" aria-hidden="true">
+    <div class="glass" id="dock">
+      <span class="app"><svg viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="8" fill="#38c6e8"/><rect x="8" y="14" width="18" height="8" rx="4" fill="#fff"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><path d="M3 9a3 3 0 0 1 3-3h7l3 4h12a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#ffc53d"/><path d="M3 15h28v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#ffdc7a"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#4c7bff"/><path d="M17 3v28M3 17h28M17 3c-9 8-9 20 0 28M17 3c9 8 9 20 0 28" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="8" fill="#ff5c7f"/><path d="M13 23V11l10-2v12" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="11" cy="23" r="3" fill="#fff"/><circle cx="21" cy="21" r="3" fill="#fff"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="8" fill="#8f63ff"/><path d="M8 13a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-6l-5 4v-4a4 4 0 0 1-3-4Z" fill="#fff"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="8" fill="#2fc48d"/><path d="M6 26l7-10 5 6 4-5 6 9Z" fill="#fff"/><circle cx="22" cy="11" r="3" fill="#fff"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#20303c"/><path d="M14 11l10 6-10 6Z" fill="#fff"/></svg></span>
+      <span class="app"><svg viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="8" fill="#f4f7fa"/><path d="M9 11h16M9 16h16M9 21h10" stroke="#46627a" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="glass clock"><span id="clock"></span></div>
+  </div>
+</div>
+
+<main>
+  <h2>More than a see-through bar</h2>
+  <div class="features">
+    <div><h3>It moves with your screen</h3><p>Open Start or Widgets over a game or a video and the picture keeps playing through the glass.</p></div>
+    <div><h3>Any color you like</h3><p>Mix your own color for the glass, and another one for your app icons. Or keep both perfectly clear.</p></div>
+    <div><h3>Icons that match</h3><p>Every app gets the same rounded glass tile, in full color, dark, clear or your own tint. They grow as you pass over them and bounce when you click.</p></div>
+    <div><h3>A Mac look, if you want one</h3><p>One switch adds a menu bar along the top, a rounded dock with dots under open apps, red, yellow and green window buttons and a Mac-style pointer. Windows pour down into their dock icon when you minimize them, and back out when you open them. Search opens in the middle of the screen and finds apps, files and settings. Turn on Siri and ask for things by typing or talking. Switch it off and your own look is back.</p></div>
+    <div><h3>Always the newest version</h3><p>When there's a new version you see what changed and update with one click. Or let it install by itself while you're away. Your settings stay as they are.</p></div>
+    <div><h3>Quick settings within reach</h3><p>The menu bar holds a volume slider, the song that is playing and a calendar, each one click away.</p></div>
+  </div>
+
+  <h2>Getting it running</h2>
+  <ol class="steps">
+    <li><div><h3>Download it and put it somewhere it can stay</h3><p>It's a single file, with nothing to install. A folder in Documents works well, because your settings are saved right next to it.</p></div></li>
+    <li><div><h3>Open LiquidTaskbar.exe</h3><p>Windows will probably say it protected your PC, because the app doesn't have a paid certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></div></li>
+    <li><div><h3>Make it yours</h3><p>Click the Liquid Taskbar icon near the clock for looks, colors and effects. Turn on <b>Start with Windows</b> to keep it.</p></div></li>
+  </ol>
+
+  <section class="plain">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>What do I need?</dt><dd>Windows 11 and a graphics card from the last ten years or so. The app is new and has been tested on one PC so far, so yours may behave differently.</dd></div>
+      <div><dt>Does it change Windows?</dt><dd>No Windows files are touched. Quit the app and your normal taskbar is back.</dd></div>
+      <div><dt>Does it send anything?</dt><dd>It visits this site every few hours to ask for a newer version, and that's all. You can switch that off in the settings.</dd></div>
+      <div><dt>What if my taskbar disappears?</dt><dd>It comes back by itself if the app stops. If it ever doesn't, open LiquidTaskbar.exe again, or restart your PC.</dd></div>
+      <div><dt>Do the colored window buttons work everywhere?</dt><dd>Not in every app. Where the app can't find a window's own buttons, it leaves them as they are. You can switch them off separately.</dd></div>
+      <div><dt>How do I remove it?</dt><dd>Turn off Start with Windows in the settings, quit it from the icon near the clock (or the logo at the top left, with the Mac look), and delete the file.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><span>Liquid Taskbar isn't made by or connected to Microsoft or Apple.</span><a href="LiquidTaskbar.exe" download>Download for Windows 11</a></footer>
+
+<script>
+const root = document.documentElement, dots = [...document.querySelectorAll('.dots button')], own = document.querySelector('.dots input'), mix = own.parentElement;
+function paint(hex, from) {
+  if (hex) { const n = parseInt(hex.slice(1), 16); root.style.setProperty('--tint', `${n >> 16} ${n >> 8 & 255} ${n & 255}`); }
+  else root.style.setProperty('--tint', '255 255 255');
+  root.style.setProperty('--amount', hex ? .46 : .10);
+  dots.forEach(d => d.setAttribute('aria-pressed', d === from)); mix.setAttribute('aria-pressed', from === own);
+}
+dots.forEach(d => d.addEventListener('click', () => paint(d.dataset.c, d)));
+own.addEventListener('input', () => paint(own.value, own));
+
+const dock = document.getElementById('dock'), apps = [...dock.children], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm) {
+  dock.addEventListener('pointermove', e => apps.forEach(a => { const r = a.offsetLeft + a.offsetWidth / 2, d = Math.abs(e.clientX - dock.getBoundingClientRect().left - r); a.style.transform = `scale(${1 + .55 * Math.exp(-d * d / 3600)})`; }));
+  dock.addEventListener('pointerleave', () => apps.forEach(a => a.style.transform = ''));
+}
+const clock = document.getElementById('clock'), tick = () => { const t = new Date(); clock.innerText = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '\n' + t.toLocaleDateString(); };
+tick(); setInterval(tick, 10000);
+fetch('update.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+  const v = /^version=(.+)$/m.exec(t), s = /^size=(\d+)$/m.exec(t);
+  if (v && s) document.getElementById('version').textContent = `Free, ${Math.round(s[1] / 1024)} KB, version ${v[1].trim()}`;
+}).catch(() => {});
+</script>
+</body>
+</html>
