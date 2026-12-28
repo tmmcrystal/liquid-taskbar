@@ -32,6 +32,10 @@ h1 { font-size: clamp(42px, 7.4vw, 92px); font-weight: 650; max-width: 11ch; tex
 .button:hover { transform: translateY(-2px); }
 .small { font-size: 15px; text-shadow: 0 1px 10px rgb(8 30 48 / .7); }
 
+.warn { margin-top: 20px; } .warn a { color: #fff; text-underline-offset: 3px; }
+.flagged { margin-bottom: 110px; scroll-margin-top: 40px; } .flagged > p { color: var(--soft); max-width: 62ch; margin-top: 18px; } .flagged > p b { color: var(--ink); } .flagged .steps { margin: 30px 0 0; } .flagged .steps a, .flagged code { overflow-wrap: anywhere; }
+.flagged code { display: block; margin-top: 10px; padding: 12px 16px; border-radius: 12px; background: rgb(255 255 255 / .08); font: 15px/1.5 Consolas, monospace; color: var(--ink); }
+
 .try { width: min(1080px, 100% - 48px); margin: 0 auto 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .dots { display: flex; gap: 10px; }
 .dots button, .dots label { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .55); padding: 0; cursor: pointer; background: var(--c); position: relative; overflow: hidden; }
@@ -93,6 +97,7 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
       <a class="button" href="LiquidTaskbar.exe" download>Download for Windows 11</a>
       <span class="small" id="version">Free, and it updates itself</span>
     </div>
+    <p class="small warn"><a href="#flagged">Did your antivirus flag it or delete it? Read this first.</a></p>
   </div>
 
   <div class="try">
@@ -136,9 +141,22 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
   <h2>Getting it running</h2>
   <ol class="steps">
     <li><div><h3>Download it and put it somewhere it can stay</h3><p>It's a single file, with nothing to install. A folder in Documents works well, because your settings are saved right next to it.</p></div></li>
-    <li><div><h3>Open LiquidTaskbar.exe</h3><p>Windows will probably say it protected your PC, because the app doesn't have a paid certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></div></li>
+    <li><div><h3>Open LiquidTaskbar.exe</h3><p>Windows will probably say it protected your PC, because the app doesn't have a paid certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>. If it speaks of a virus or a Trojan instead, stop and <a href="#flagged">read this</a>.</p></div></li>
     <li><div><h3>Make it yours</h3><p>Click the Liquid Taskbar icon near the clock for looks, colors and effects. Turn on <b>Start with Windows</b> to keep it.</p></div></li>
   </ol>
+
+  <section class="flagged" id="flagged">
+    <h2>If your antivirus flags the app</h2>
+    <p>Microsoft Defender has flagged version 26.12.28.11 as <b>Trojan:Win32/Wacatac.B!ml</b> and may delete the download. The "ml" means that a computer program judged it by how it looks. We believe it is a false alarm: the app hides the taskbar, watches for a few keys, can start with Windows, updates itself and has no paid certificate, and harmful programs often do such things too.</p>
+    <p><b>Microsoft has not confirmed that yet</b> (December 27, 2026). When there is an answer, it will be here.</p>
+    <ol class="steps">
+      <li><div><h3>Keep your antivirus on</h3><p>Don't turn it off for this app or any other. If it deleted the file, leave it deleted. Nothing on your PC is broken.</p></div></li>
+      <li><div><h3>Wait for the all-clear</h3><p>That is the safe choice. Come back in a few days and look at this page. We don't recommend choosing "Allow": Defender then lets through every file it calls by that name, even a really harmful one.</p></div></li>
+      <li><div><h3>Only ever download it from this page</h3><p>A copy from somewhere else could have been changed. To see if yours is the one from here, open PowerShell in its folder and type:<code>Get-FileHash LiquidTaskbar.exe</code></p><p id="hash" hidden>The result has to be exactly this:<code id="sha"></code></p><p>That only shows that it is our file. It doesn't replace a virus scan.</p></div></li>
+      <li><div><h3>Report the false alarm</h3><p>Send the file to <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener">Microsoft's page for wrongly detected files</a>. They check it and correct Defender if it was wrong.</p></div></li>
+      <li><div><h3>You use it already and it is gone?</h3><p>Restart your PC and your normal taskbar is back. Your settings are still in the file LiquidTaskbar.ini, so keep that one for later.</p></div></li>
+    </ol>
+  </section>
 
   <section class="plain">
     <h2>Good to know</h2>
@@ -175,6 +193,8 @@ tick(); setInterval(tick, 10000);
 fetch('update.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
   const v = /^version=(.+)$/m.exec(t), s = /^size=(\d+)$/m.exec(t);
   if (v && s) document.getElementById('version').textContent = `Free, ${Math.round(s[1] / 1024)} KB, version ${v[1].trim()}`;
+  const h = /^sha256=([0-9A-F]{64})$/m.exec(t);
+  if (h) { document.getElementById('sha').textContent = h[1]; document.getElementById('hash').hidden = false; }
 }).catch(() => {});
 </script>
 </body>
