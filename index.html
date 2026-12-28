@@ -140,7 +140,7 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
 
   <h2>Getting it running</h2>
   <ol class="steps">
-    <li><div><h3>Download it and put it somewhere it can stay</h3><p>It's a single file, with nothing to install. A folder in Documents works well, because your settings are saved right next to it.</p></div></li>
+    <li><div><h3>Download it and put it somewhere it can stay</h3><p>It's a single file, with nothing to install. A folder in Documents works well. Your settings are kept in your user folder, so they stay even if you download the app again.</p></div></li>
     <li><div><h3>Open LiquidTaskbar.exe</h3><p>Windows will probably say it protected your PC, because the app doesn't have a paid certificate. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>. If it speaks of a virus or a Trojan instead, stop and <a href="#flagged">read this</a>.</p></div></li>
     <li><div><h3>Make it yours</h3><p>Click the Liquid Taskbar icon near the clock for looks, colors and effects. Turn on <b>Start with Windows</b> to keep it.</p></div></li>
   </ol>
@@ -154,7 +154,7 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
       <li><div><h3>Wait for the all-clear</h3><p>That is the safe choice. Come back in a few days and look at this page. We don't recommend choosing "Allow": Defender then lets through every file it calls by that name, even a really harmful one.</p></div></li>
       <li><div><h3>Only ever download it from this page</h3><p>A copy from somewhere else could have been changed. To see if yours is the one from here, open PowerShell in its folder and type:<code>Get-FileHash LiquidTaskbar.exe</code></p><p id="hash" hidden>The result has to be exactly this:<code id="sha"></code></p><p>That only shows that it is our file. It doesn't replace a virus scan.</p></div></li>
       <li><div><h3>Report the false alarm</h3><p>Send the file to <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener">Microsoft's page for wrongly detected files</a>. They check it and correct Defender if it was wrong.</p></div></li>
-      <li><div><h3>You use it already and it is gone?</h3><p>Restart your PC and your normal taskbar is back. Your settings are still in the file LiquidTaskbar.ini, so keep that one for later.</p></div></li>
+      <li><div><h3>You use it already and it is gone?</h3><p>Restart your PC and your normal taskbar is back. Your settings are kept in your user folder, so they are there again when you come back.</p></div></li>
     </ol>
   </section>
 
@@ -166,7 +166,7 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
       <div><dt>Does it send anything?</dt><dd>It visits this site every few hours to ask for a newer version, and you can switch that off in the settings. The App Store window loads its apps and pictures from Microsoft's store, the weather widget, if you add it, asks a weather service (Open-Meteo) about the city you typed in, and Siri, if you turn it on, asks the same service and Wikipedia to answer your questions and downloads a voice from GitHub and Hugging Face if you want one. Web searches open in your browser. Your files and your music stay on your PC.</dd></div>
       <div><dt>What if my taskbar disappears?</dt><dd>It comes back by itself if the app stops. If it ever doesn't, open LiquidTaskbar.exe again, or restart your PC.</dd></div>
       <div><dt>Do the colored window buttons work everywhere?</dt><dd>Not in every app. Where the app can't find a window's own buttons, it leaves them as they are. You can switch them off separately.</dd></div>
-      <div><dt>How do I remove it?</dt><dd>Turn off Start with Windows in the settings, quit it from the icon near the clock (or the logo at the top left, with the Mac look), and delete the file.</dd></div>
+      <div><dt>How do I remove it?</dt><dd>Turn off Start with Windows in the settings, quit it from the icon near the clock (or the logo at the top left, with the Mac look), and delete the file. Your settings are in the folder %AppData%\Liquid Taskbar, which you can delete too.</dd></div>
     </dl>
   </section>
 </main>
