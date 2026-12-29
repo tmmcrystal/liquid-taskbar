@@ -30,6 +30,7 @@ h1 { font-size: clamp(42px, 7.4vw, 92px); font-weight: 650; max-width: 11ch; tex
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 34px; }
 .button { display: inline-block; padding: 15px 28px; border-radius: 999px; background: #fff; color: #0b2233; font-weight: 650; text-decoration: none; box-shadow: 0 10px 30px rgb(6 26 42 / .35); transition: transform .2s; }
 .button:hover { transform: translateY(-2px); }
+.button.second { background: rgb(88 101 242); color: #fff; }
 .small { font-size: 15px; text-shadow: 0 1px 10px rgb(8 30 48 / .7); }
 
 .warn { margin-top: 20px; } .warn a { color: #fff; text-underline-offset: 3px; }
@@ -95,6 +96,7 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
     <p class="lead">A free app that turns the Windows 11 taskbar, Start menu and Widgets into clear glass that bends and moves with whatever is behind it.</p>
     <div class="get">
       <a class="button" href="LiquidTaskbar.exe" download>Download for Windows 11</a>
+      <a class="button second" href="https://discord.gg/dctJEVPZYa" rel="noopener">Join the Discord</a>
       <span class="small" id="version">Free, and it updates itself</span>
     </div>
     <p class="small warn"><a href="#flagged">Did your antivirus flag it or delete it? Read this first.</a></p>
@@ -170,7 +172,7 @@ footer { width: min(1080px, 100% - 48px); margin: 70px auto 0; padding: 26px 0 5
     </dl>
   </section>
 </main>
-<footer><span>Liquid Taskbar isn't made by or connected to Microsoft or Apple.</span><a href="LiquidTaskbar.exe" download>Download for Windows 11</a></footer>
+<footer><span>Liquid Taskbar isn't made by or connected to Microsoft or Apple.</span><a href="https://discord.gg/dctJEVPZYa" rel="noopener">Join the Discord</a><a href="LiquidTaskbar.exe" download>Download for Windows 11</a></footer>
 
 <script>
 const root = document.documentElement, dots = [...document.querySelectorAll('.dots button')], own = document.querySelector('.dots input'), mix = own.parentElement;
